@@ -1,0 +1,97 @@
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faGaugeHigh,
+  faUsers,
+  faChartLine,
+  faCalendarCheck,
+  faFileLines,
+  faCircleQuestion,
+  faChalkboardUser,
+  faBookOpen,
+  faClockRotateLeft,
+  faGear,
+  faRightFromBracket,
+  faMagnifyingGlass,
+  faBell,
+  faChevronDown,
+  faChevronRight,
+  faChevronLeft,
+  faXmark,
+  faTrashCan,
+  faPen,
+  faEye,
+  faPlus,
+  faCircleCheck,
+  faTriangleExclamation,
+  faGraduationCap,
+  faArrowTrendUp,
+  faArrowTrendDown,
+  faEllipsis,
+  faFilter,
+  faStar,
+  faIdCard,
+  faBuilding,
+  faLayerGroup,
+  faBars,
+  faCircleUser,
+  faEnvelope,
+  faAward,
+  faListCheck,
+  faSpinner,
+  faCheck,
+} from "@fortawesome/free-solid-svg-icons";
+
+const registry = {
+  grid: faGaugeHigh,
+  users: faUsers,
+  chart: faChartLine,
+  calendar: faCalendarCheck,
+  file: faFileLines,
+  quiz: faCircleQuestion,
+  presentation: faChalkboardUser,
+  book: faBookOpen,
+  activity: faClockRotateLeft,
+  settings: faGear,
+  help: faCircleQuestion,
+  logout: faRightFromBracket,
+  search: faMagnifyingGlass,
+  bell: faBell,
+  chevronDown: faChevronDown,
+  chevronRight: faChevronRight,
+  chevronLeft: faChevronLeft,
+  close: faXmark,
+  trash: faTrashCan,
+  edit: faPen,
+  view: faEye,
+  add: faPlus,
+  success: faCircleCheck,
+  warning: faTriangleExclamation,
+  logo: faGraduationCap,
+  up: faArrowTrendUp,
+  down: faArrowTrendDown,
+  more: faEllipsis,
+  filter: faFilter,
+  star: faStar,
+  id: faIdCard,
+  building: faBuilding,
+  layers: faLayerGroup,
+  menu: faBars,
+  profile: faCircleUser,
+  email: faEnvelope,
+  award: faAward,
+  checklist: faListCheck,
+  spinner: faSpinner,
+  check: faCheck,
+};
+
+export default function Icon({ name, className = "", size }) {
+  const icon = registry[name];
+  if (!icon) return null;
+  return (
+    <FontAwesomeIcon
+      icon={icon}
+      className={className}
+      style={size ? { fontSize: size } : undefined}
+    />
+  );
+}

@@ -1,0 +1,80 @@
+# Builds the app with Vite and publishes dist/ to GitHub Pages using the
+# official Pages deployment actions (no gh-pages branch, no extra npm deps).
+#
+# Setup (one-time, in the GitHub repo):
+#   Settings -> Pages -> Source -> "GitHub Actions"
+#
+# Monorepo note:
+#   This assumes the project lives at the ROOT of the repo it's pushed to
+#   (package.json at repo root). If instead this folder is a subfolder of a
+#   larger repo, prefix every path below (working-directory, paths filter,
+#   cache-dependency-path, and the final artifact path) with that subfolder,
+#   e.g. "studenthub/package-lock.json" and "studenthub/dist".
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.js"
+      - "tailwind.config.js"
+      - "postcss.config.js"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time; a new push cancels an in-flight one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npx oxlint src
+
+      - name: Build
+        run: npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload build artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
