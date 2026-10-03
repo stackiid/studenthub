@@ -14,7 +14,7 @@ export function useLocalStorage(key, initialValue) {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Storage unavailable (private mode / quota) — fail silently, app still works in-memory.
+      // Storage unavailable (private mode / quota) - fail silently, app still works in-memory.
     }
   }, [key, value]);
 
